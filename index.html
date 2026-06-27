@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CloudScale Systems Merge Analysis</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #101418;
+      --panel: #171d24;
+      --text: #edf2f7;
+      --muted: #aab6c3;
+      --accent: #64d2ff;
+      --line: #2a3542;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    main {
+      width: min(920px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 56px 0;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: 34px;
+      line-height: 1.15;
+    }
+
+    h2 {
+      margin: 36px 0 12px;
+      font-size: 22px;
+    }
+
+    p {
+      margin: 0 0 16px;
+      color: var(--muted);
+    }
+
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin: 28px 0;
+    }
+
+    .metric,
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      padding: 18px;
+    }
+
+    .metric strong {
+      display: block;
+      color: var(--accent);
+      font-size: 30px;
+      line-height: 1.1;
+    }
+
+    .metric span {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    th,
+    td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+    }
+
+    th {
+      color: var(--accent);
+      background: #121922;
+      font-weight: 700;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    code {
+      color: #ffb86b;
+    }
+  </style>
+</head>
+<body>
+  <!--email_off-->24f2005056@ds.study.iitm.ac.in<!--/email_off-->
+  <main>
+    <h1>CloudScale Systems Configuration Merge Analysis</h1>
+    <p>
+      A three-way merge review of <code>base.json</code>, <code>branch_a.json</code>,
+      and <code>branch_b.json</code> to identify settings changed in both branches
+      with different <code>value</code> fields.
+    </p>
+
+    <section class="summary" aria-label="Merge summary">
+      <div class="metric">
+        <strong>51</strong>
+        <span>Total settings reviewed</span>
+      </div>
+      <div class="metric">
+        <strong>3</strong>
+        <span>Merge conflicts found</span>
+      </div>
+      <div class="metric">
+        <strong>value</strong>
+        <span>Only field used for conflict detection</span>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Conflict Rule</h2>
+      <p>
+        A conflict exists when a setting's <code>value</code> changed from the base
+        in both branches, and the two branch values are different. Changes to
+        <code>enabled</code> and <code>priority</code> were ignored.
+      </p>
+    </section>
+
+    <h2>Conflicting Settings</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Setting</th>
+          <th>Base</th>
+          <th>Branch A</th>
+          <th>Branch B</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>setting_001</code></td>
+          <td>45</td>
+          <td>4</td>
+          <td>22</td>
+        </tr>
+        <tr>
+          <td><code>setting_014</code></td>
+          <td>35</td>
+          <td>75</td>
+          <td>12</td>
+        </tr>
+        <tr>
+          <td><code>setting_033</code></td>
+          <td>85</td>
+          <td>89</td>
+          <td>55</td>
+        </tr>
+      </tbody>
+    </table>
+  </main>
+</body>
+</html>
